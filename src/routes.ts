@@ -86,6 +86,7 @@ function toView(descriptor: SettingsBridgeView): unknown {
 export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvailable: () => boolean = () => false): WebRoute[] {
   const test: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.test,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -102,6 +103,7 @@ export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvail
 
   const approvalAvailability: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.approvalAvailability,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -116,6 +118,7 @@ export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvail
 
   const approvalStatus: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.approvalStatus,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'GET' && req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -126,6 +129,7 @@ export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvail
 
   const dashboard: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.dashboard,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'GET' && req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -145,6 +149,7 @@ export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvail
 
   const conversationNotifyDescribe: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.conversationNotifyDescribe,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -160,6 +165,7 @@ export function makeEmailNotifyRoutes(notifier: EmailNotifier, isAutoReviewAvail
 
   const conversationNotifySet: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.conversationNotifySet,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -185,6 +191,7 @@ export function makeEmailNotifySettingsRoutes(settings: SettingsBridge, onChange
 
   const describe: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.describe,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
@@ -202,6 +209,7 @@ export function makeEmailNotifySettingsRoutes(settings: SettingsBridge, onChange
 
   const mutate: WebRoute = {
     kind: 'exact',
+    auth: 'anonymous',
     path: EMAIL_NOTIFY_API.mutate,
     handler: async (req, res): Promise<void> => {
       if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method-not-allowed' })
